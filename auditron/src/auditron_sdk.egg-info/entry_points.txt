@@ -1,0 +1,2 @@
+[console_scripts]
+auditron = auditron.cli:main

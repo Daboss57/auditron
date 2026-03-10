@@ -1,0 +1,23 @@
+{
+  "/api/export/soc2-preview/[workspace]/route": "/api/export/soc2-preview/[workspace]",
+  "/api/onboarding/api-keys/[keyId]/revoke/route": "/api/onboarding/api-keys/[keyId]/revoke",
+  "/api/onboarding/api-keys/route": "/api/onboarding/api-keys",
+  "/_not-found/page": "/_not-found",
+  "/api/onboarding/workspace/route": "/api/onboarding/workspace",
+  "/api/export/actions/[workspace]/route": "/api/export/actions/[workspace]",
+  "/api/export/soc2-report/[workspace]/route": "/api/export/soc2-report/[workspace]",
+  "/api/onboarding/test-action/route": "/api/onboarding/test-action",
+  "/api/remediation/rollback/route": "/api/remediation/rollback",
+  "/api/onboarding/workspaces/route": "/api/onboarding/workspaces",
+  "/(auth)/sign-in/[[...sign-in]]/page": "/sign-in/[[...sign-in]]",
+  "/(auth)/sign-up/[[...sign-up]]/page": "/sign-up/[[...sign-up]]",
+  "/page": "/",
+  "/dashboard/replay/page": "/dashboard/replay",
+  "/dashboard/actions/page": "/dashboard/actions",
+  "/dashboard/export/page": "/dashboard/export",
+  "/dashboard/onboarding/page": "/dashboard/onboarding",
+  "/dashboard/remediation/[actionId]/page": "/dashboard/remediation/[actionId]",
+  "/dashboard/page": "/dashboard",
+  "/dashboard/reports/page": "/dashboard/reports",
+  "/dashboard/remediation/page": "/dashboard/remediation"
+}

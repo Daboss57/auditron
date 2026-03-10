@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auditron-sdk"
+version = "1.0.0"
+description = "Compliance-first immutable action logging and governance SDK for AI agents"
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = ["ai", "agents", "compliance", "audit", "governance", "sdk"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+  "httpx>=0.28,<1.0",
+]
+
+[project.scripts]
+auditron = "auditron.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["auditron*"]
+
+[tool.setuptools.package-data]
+auditron = ["py.typed"]

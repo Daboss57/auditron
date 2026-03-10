@@ -1,0 +1,79 @@
+Metadata-Version: 2.4
+Name: ledger-mvp
+Version: 0.1.0
+Summary: Compliance-first immutable action logging for AI agents
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi<1.0,>=0.116
+Requires-Dist: uvicorn[standard]<1.0,>=0.35
+Requires-Dist: sqlalchemy<3.0,>=2.0
+Requires-Dist: pydantic<3.0,>=2.11
+Requires-Dist: pydantic-settings<3.0,>=2.10
+Requires-Dist: httpx<1.0,>=0.28
+Requires-Dist: fpdf2<3.0,>=2.8
+Requires-Dist: python-multipart>=0.0.9
+Provides-Extra: dev
+Requires-Dist: pytest<9.0,>=8.3; extra == "dev"
+
+# Ledger MVP
+
+Ledger is a compliance-first action logging service for AI agents. This repository contains the first implementation slice of the MVP:
+
+- FastAPI backend for immutable action ingestion
+- Hash-chained, HMAC-signed event records
+- Workspace-scoped action search, replay, and export APIs
+- Python SDK for agent-side logging
+
+## What is implemented
+
+- Append-only action log model
+- Workspace registration endpoint
+- Direct ingest endpoint and generic webhook endpoint
+- Incident replay endpoint
+- JSON export endpoint
+- Python SDK with a single `log_action` entrypoint
+- Local SQLite setup for development, with Postgres-compatible SQLAlchemy models
+
+## Quick start
+
+1. Create a Python virtual environment.
+2. Install dependencies:
+
+```bash
+pip install -e .[dev]
+```
+
+3. Create a `.env` file:
+
+```env
+DATABASE_URL=sqlite:///./ledger.db
+LEDGER_SIGNING_SECRET=change-me-in-production
+LEDGER_API_KEY=local-dev-key
+```
+
+4. Start the API:
+
+```bash
+uvicorn ledger_api.main:app --reload
+```
+
+5. Run tests:
+
+```bash
+pytest
+```
+
+## API overview
+
+- `POST /api/v1/workspaces`
+- `POST /api/v1/workspaces/{workspace_slug}/actions`
+- `POST /api/v1/ingest`
+- `POST /api/v1/webhooks/actions`
+- `GET /api/v1/workspaces/{workspace_slug}/actions`
+- `GET /api/v1/workspaces/{workspace_slug}/actions/export`
+- `GET /api/v1/workspaces/{workspace_slug}/replay`
+
+## Notes
+
+- The append-only guarantee is enforced by API design and SQLAlchemy model hooks that block ORM update and delete operations.
+- Nightly immutable snapshots, Slack approvals, compliance report generation, and the dashboard are intentionally deferred to later slices.

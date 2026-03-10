@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auditron-server"
+version = "1.0.0"
+description = "Compliance-first immutable action logging and governance server for AI agents"
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = ["ai", "agents", "compliance", "audit", "governance", "fastapi"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Framework :: FastAPI",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+  "fastapi>=0.116,<1.0",
+  "uvicorn[standard]>=0.35,<1.0",
+  "sqlalchemy>=2.0,<3.0",
+  "pydantic>=2.11,<3.0",
+  "pydantic-settings>=2.10,<3.0",
+  "httpx>=0.28,<1.0",
+  "fpdf2>=2.8,<3.0",
+  "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+postgres = [
+  "psycopg[binary]>=3.2,<4.0",
+]
+migrations = [
+  "alembic>=1.14,<2.0",
+]
+dev = [
+  "pytest>=8.3,<9.0",
+  "psycopg[binary]>=3.2,<4.0",
+  "alembic>=1.14,<2.0",
+  "build>=1.2,<2.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ledger_api*", "ledger_sdk*"]
+
+[tool.setuptools.package-data]
+ledger_sdk = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

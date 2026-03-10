@@ -1,0 +1,23 @@
+{
+  "/api/export/soc2-preview/[workspace]/route": "app/api/export/soc2-preview/[workspace]/route.js",
+  "/api/onboarding/api-keys/[keyId]/revoke/route": "app/api/onboarding/api-keys/[keyId]/revoke/route.js",
+  "/api/onboarding/api-keys/route": "app/api/onboarding/api-keys/route.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/onboarding/workspace/route": "app/api/onboarding/workspace/route.js",
+  "/api/export/actions/[workspace]/route": "app/api/export/actions/[workspace]/route.js",
+  "/api/export/soc2-report/[workspace]/route": "app/api/export/soc2-report/[workspace]/route.js",
+  "/api/onboarding/test-action/route": "app/api/onboarding/test-action/route.js",
+  "/api/remediation/rollback/route": "app/api/remediation/rollback/route.js",
+  "/api/onboarding/workspaces/route": "app/api/onboarding/workspaces/route.js",
+  "/(auth)/sign-in/[[...sign-in]]/page": "app/(auth)/sign-in/[[...sign-in]]/page.js",
+  "/(auth)/sign-up/[[...sign-up]]/page": "app/(auth)/sign-up/[[...sign-up]]/page.js",
+  "/page": "app/page.js",
+  "/dashboard/replay/page": "app/dashboard/replay/page.js",
+  "/dashboard/actions/page": "app/dashboard/actions/page.js",
+  "/dashboard/export/page": "app/dashboard/export/page.js",
+  "/dashboard/onboarding/page": "app/dashboard/onboarding/page.js",
+  "/dashboard/remediation/[actionId]/page": "app/dashboard/remediation/[actionId]/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/dashboard/reports/page": "app/dashboard/reports/page.js",
+  "/dashboard/remediation/page": "app/dashboard/remediation/page.js"
+}

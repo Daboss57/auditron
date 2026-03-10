@@ -1,0 +1,49 @@
+Metadata-Version: 2.4
+Name: auditron-sdk
+Version: 1.0.0
+Summary: Compliance-first immutable action logging and governance SDK for AI agents
+Keywords: ai,agents,compliance,audit,governance,sdk
+Classifier: Development Status :: 5 - Production/Stable
+Classifier: Intended Audience :: Developers
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Topic :: Software Development :: Libraries :: Python Modules
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: httpx<1.0,>=0.28
+
+# Auditron Python SDK
+
+`auditron-sdk` is the public Python client for sending immutable Auditron action events from agent runtimes.
+
+## Install
+
+```bash
+pip install auditron-sdk
+```
+
+## Usage
+
+```python
+from auditron import AuditronClient
+
+with AuditronClient(
+    base_url="https://api.your-domain.com",
+    api_key="ldg_...",
+    workspace_slug="acme",
+) as client:
+    client.log_action(
+        agent_id="support-agent",
+        action_type="ticket.reply",
+        context={"ticket_id": "1234"},
+        output={"status": "sent"},
+    )
+```
+
+## CLI
+
+```bash
+auditron doctor --base-url https://api.your-domain.com
+auditron log-action --base-url https://api.your-domain.com --api-key ldg_... --workspace acme --agent-id support-agent --action-type ticket.reply --context '{"ticket_id":"1234"}' --output '{"status":"sent"}'
+```
